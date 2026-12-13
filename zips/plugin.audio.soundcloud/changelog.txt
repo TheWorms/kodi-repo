@@ -1,3 +1,11 @@
+6.1.1 (2026-12-13) - fixes from the 6.1.0 audit
+
+Back: every page opened from another one (similar tracks, an artist, a station, a playlist, search results...) is now restored as it was when you left it - same list, same title, same artist header, cursor on the same item - instantly and without calling SoundCloud again. Back used to rebuild only a few pages and sent the others to the home page, with the cursor on a hidden list (no cursor at all); search results no longer reopen the keyboard either. If the remembered spot is not visible any more, the cursor goes to the page content, or to the side menu when the page is empty.
+Home cache: when a personal row (recently played, mixed for you, station discoveries...) cannot be loaded and shows the trending list instead, that fallback is no longer kept in the cache: the row keeps what it showed before, even past its lifetime, and the trending list is only shown when there is nothing else. A failed background refresh no longer empties a row.
+Token: SoundCloud refusals (401/403) received within 3 seconds count as one incident. The home loads its rows in parallel, and one hiccup answered to two calls at once used to disable the token until Kodi restarted; a token that really stopped working is still disabled at the next refusal a few seconds later.
+Disk cache: entries are written to a temporary file then renamed, so an interrupted write leaves the previous entry; a damaged entry is deleted and fetched again instead of raising an error.
+Faster opening: "Mixed for you" asks SoundCloud for the related tracks of its seeds in parallel (one after the other before, this row set the length of the loading screen), and the play history is fetched once for the three rows that use it.
+
 6.1.0 (2026-12-13) - see the artist, similar tracks, station discoveries
 
 Context menu (long press, C key or menu button) on a track: See the artist, Similar tracks, Track station, Add to likes, Remove from likes. On the mini-player bar it acts on the playing track. On an artist or a station tile: Start the station, See the artist.
